@@ -23,6 +23,8 @@ from crapper.languages.treesitter import (
 )
 from crapper.model import Function
 
+GRAMMAR = "rust"
+
 _DECISIONS = {
     "if_expression",
     "for_expression",
@@ -178,7 +180,7 @@ def _record_function(data: bytes, node, modules: list[str], path: str) -> Functi
 def functions_in_source(
     source: str, path: str, project_root: str | None = None
 ) -> list[Function]:
-    data, tree = parse(source, "rust")
+    data, tree = parse(source, GRAMMAR)
     located = _absolute(path, project_root)
     crate_name, crate_root = _crate_name(located)
     modules = _file_modules(located, crate_name, crate_root)

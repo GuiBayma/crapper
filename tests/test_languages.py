@@ -1,5 +1,7 @@
 import pytest
 
+from crapper import languages
+
 from crapper.languages import functions_in_file
 
 _SOURCES = [
@@ -21,3 +23,15 @@ def test_each_language_answers_the_same_message(language, source, path, name):
 
 def test_unknown_language_has_no_functions():
     assert functions_in_file("ruby", "def x\nend\n", "a.rb", "/proj") == []
+
+
+def test_lists_the_tree_sitter_grammars_required_by_the_analyzer():
+    assert languages.required_tree_sitter_grammars() == (
+        "go",
+        "java",
+        "javascript",
+        "python",
+        "rust",
+        "tsx",
+        "typescript",
+    )

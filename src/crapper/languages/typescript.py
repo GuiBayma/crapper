@@ -61,7 +61,15 @@ _ROUTE_METHODS = {
     "use",
 }
 _CALLBACKS = {"arrow_function", "function_expression"}
-_JS_SUFFIXES = (".jsx", ".mjs", ".cjs", ".js")
+_DEFAULT_GRAMMAR = "typescript"
+_GRAMMARS_BY_SUFFIX = {
+    ".tsx": "tsx",
+    ".jsx": "javascript",
+    ".mjs": "javascript",
+    ".cjs": "javascript",
+    ".js": "javascript",
+}
+GRAMMARS = frozenset((_DEFAULT_GRAMMAR, *_GRAMMARS_BY_SUFFIX.values()))
 
 
 def _is_decision(node) -> bool:
@@ -82,11 +90,10 @@ def _skip(node) -> bool:
 
 
 def _grammar(path: str) -> str:
-    if path.endswith(".tsx"):
-        return "tsx"
-    if path.endswith(_JS_SUFFIXES):
-        return "javascript"
-    return "typescript"
+    for suffix, grammar in _GRAMMARS_BY_SUFFIX.items():
+        if path.endswith(suffix):
+            return grammar
+    return _DEFAULT_GRAMMAR
 
 
 def _strip_root_prefix(relative: str, source_root: str | None) -> str:

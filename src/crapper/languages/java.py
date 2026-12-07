@@ -19,6 +19,8 @@ from crapper.languages.treesitter import (
 )
 from crapper.model import Function
 
+GRAMMAR = "java"
+
 _PACKAGE = re.compile(r"(?m)^\s*package\s+([a-zA-Z_][\w.]*)\s*;")
 _NESTED_TYPES = {
     "class_declaration",
@@ -89,7 +91,7 @@ def functions_in_source(
     source: str, path: str, project_root: str | None = None
 ) -> list[Function]:
     del project_root
-    data, tree = parse(source, "java")
+    data, tree = parse(source, GRAMMAR)
     package = _package_name(source)
     found: list[Function] = []
     stack = [tree.root_node]
