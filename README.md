@@ -30,6 +30,12 @@ The first run creates `.venv` and installs the tool. From a project root it walk
 ./crapper --threshold 30                 # exit 2 when the worst score is higher
 ```
 
+## Gramáticas do tree-sitter
+
+`crapper.languages.required_tree_sitter_grammars()` retorna uma tupla ordenada
+com os nomes das gramáticas que os leitores podem carregar. Consulte a lista
+para preparar o cache de parsers. A chamada dispensa rede e parsers instalados.
+
 ## Uncovered lines
 
 With LCOV coverage, each function with uncovered records in its selected coverage

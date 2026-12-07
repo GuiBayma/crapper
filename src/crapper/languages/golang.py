@@ -22,6 +22,8 @@ from crapper.languages.treesitter import (
 )
 from crapper.model import Function
 
+GRAMMAR = "go"
+
 _DECISIONS = {
     "if_statement",
     "for_statement",
@@ -109,7 +111,7 @@ def package_namespace(path: str, package_name: str) -> str:
 def functions_in_source(
     source: str, path: str, project_root: str | None = None
 ) -> list[Function]:
-    data, tree = parse(source, "go")
+    data, tree = parse(source, GRAMMAR)
     package_name = _package_clause(data, tree.root_node)
     package_ns = package_namespace(_absolute(path, project_root), package_name)
     found: list[Function] = []

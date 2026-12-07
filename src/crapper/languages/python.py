@@ -18,6 +18,8 @@ from crapper.languages.treesitter import (
 )
 from crapper.model import Function
 
+GRAMMAR = "python"
+
 _DECISIONS = {
     "if_statement",
     "elif_clause",
@@ -105,7 +107,7 @@ def _class_names(data: bytes, node) -> list[str]:
 def functions_in_source(
     source: str, path: str, source_root: str | None = None
 ) -> list[Function]:
-    data, tree = parse(source, "python")
+    data, tree = parse(source, GRAMMAR)
     module = _module_namespace(path, source_root)
     found: list[Function] = []
     for node in descendants(tree.root_node):
